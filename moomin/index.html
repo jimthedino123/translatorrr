@@ -1,0 +1,1317 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Labrador & Birman Pictures</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --bg: #f5f5f2;
+  --white: #ffffff;
+  --text: #242721;
+  --muted: #777b74;
+  --green: #66836d;
+  --green-dark: #3f5946;
+  --green-light: #e7ede6;
+  --border: #e5e7e1;
+  --radius: 24px;
+  --shadow: 0 12px 40px rgba(40,48,39,.06);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+button, a { font: inherit; }
+button { cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+
+.topbar {
+  height: 76px;
+  padding: 0 6%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(255,255,255,.84);
+  backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+}
+
+.brandmark {
+  width: 40px;
+  height: 40px;
+  border-radius: 13px;
+  background: var(--green-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-family: Manrope, sans-serif;
+  font-weight: 800;
+  font-size: 15px;
+  letter-spacing: -1px;
+}
+
+.brandname {
+  font-family: Manrope, sans-serif;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: -.4px;
+}
+
+.brandname small {
+  display: block;
+  font-size: 10px;
+  color: var(--muted);
+  font-weight: 500;
+  letter-spacing: 1.2px;
+  margin-top: 2px;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.nav button {
+  border: none;
+  background: transparent;
+  color: #62665f;
+  font-size: 13px;
+  padding: 10px 15px;
+  border-radius: 30px;
+  transition: .2s;
+}
+
+.nav button:hover, .nav button.active {
+  background: var(--green-light);
+  color: var(--green-dark);
+}
+
+.menu-btn {
+  display: none;
+  border: 0;
+  background: var(--green-light);
+  width: 40px;
+  height: 40px;
+  border-radius: 13px;
+  font-size: 18px;
+}
+
+main {
+  max-width: 1440px;
+  margin: auto;
+  padding: 36px 6% 80px;
+}
+
+.page { display: none; animation: fade .3s ease; }
+.page.active { display: block; }
+
+@keyframes fade {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.hero {
+  min-height: 430px;
+  border-radius: 34px;
+  padding: 60px;
+  background:
+    radial-gradient(circle at 80% 20%, rgba(255,255,255,.6), transparent 35%),
+    linear-gradient(125deg, #dfe8df, #cbd8cb 45%, #aabcae);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::after {
+  content: "LB";
+  position: absolute;
+  right: 5%;
+  bottom: -100px;
+  font-family: Manrope, sans-serif;
+  font-size: 370px;
+  font-weight: 800;
+  letter-spacing: -40px;
+  color: rgba(255,255,255,.2);
+  pointer-events: none;
+}
+
+.hero-content { max-width: 670px; position: relative; z-index: 1; }
+
+.eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--green-dark);
+  margin-bottom: 20px;
+}
+
+.hero h1 {
+  font-family: Manrope, sans-serif;
+  font-size: clamp(38px, 6vw, 72px);
+  line-height: 1.04;
+  letter-spacing: -3px;
+  font-weight: 800;
+  margin-bottom: 22px;
+}
+
+.hero p {
+  font-size: 16px;
+  line-height: 1.8;
+  color: #465449;
+  max-width: 560px;
+}
+
+.buttons { display: flex; gap: 12px; margin-top: 28px; flex-wrap: wrap; }
+
+.btn {
+  border: 0;
+  border-radius: 30px;
+  padding: 13px 21px;
+  background: var(--green-dark);
+  color: white;
+  font-weight: 600;
+  font-size: 13px;
+  transition: .2s;
+}
+
+.btn:hover { transform: translateY(-2px); background: #293e30; }
+
+.btn.secondary {
+  background: rgba(255,255,255,.6);
+  color: var(--text);
+}
+
+.btn.secondary:hover { background: white; }
+
+.section { margin-top: 55px; }
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 15px;
+  margin-bottom: 24px;
+}
+
+.section-header h2 {
+  font-family: Manrope, sans-serif;
+  font-size: 28px;
+  letter-spacing: -1px;
+}
+
+.section-header p { font-size: 13px; color: var(--muted); margin-top: 7px; }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 25px;
+  transition: .25s;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow);
+  border-color: #cbd7ca;
+}
+
+.card-logo {
+  height: 90px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f7f8f5;
+  border-radius: 17px;
+  margin-bottom: 22px;
+  overflow: hidden;
+}
+
+.card-logo img {
+  max-width: 80%;
+  max-height: 72px;
+  object-fit: contain;
+}
+
+.card-logo .text-logo {
+  font-family: Manrope, sans-serif;
+  font-weight: 800;
+  font-size: 25px;
+  letter-spacing: -1px;
+}
+
+.card h3 {
+  font-family: Manrope, sans-serif;
+  font-size: 19px;
+  letter-spacing: -.5px;
+  margin-bottom: 9px;
+}
+
+.card p {
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+.card .arrow {
+  display: inline-block;
+  margin-top: 17px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--green-dark);
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 28px;
+  margin-top: 24px;
+}
+
+.stat { padding: 10px 20px; border-right: 1px solid var(--border); }
+.stat:last-child { border: none; }
+.stat strong { font: 800 27px Manrope; display: block; }
+.stat span { font-size: 12px; color: var(--muted); }
+
+.page-hero {
+  border-radius: 30px;
+  padding: 45px;
+  background: #e8ede7;
+  margin-bottom: 35px;
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+.page-hero .page-logo {
+  width: 180px;
+  height: 120px;
+  background: rgba(255,255,255,.7);
+  border-radius: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.page-logo img { max-width: 90%; max-height: 90px; object-fit: contain; }
+.page-logo .text-logo { font: 800 26px Manrope; }
+
+.page-hero-content { flex: 1; min-width: 250px; }
+.page-hero h1 { font: 800 38px Manrope; letter-spacing: -1.8px; margin-bottom: 12px; }
+.page-hero p { color: #606a60; line-height: 1.8; font-size: 14px; max-width: 680px; }
+
+.tag {
+  display: inline-block;
+  background: #d9e4d8;
+  color: #415e47;
+  border-radius: 30px;
+  padding: 6px 11px;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .8px;
+  margin-bottom: 12px;
+}
+
+.content-box {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 30px;
+  margin-bottom: 20px;
+}
+
+.content-box h2 {
+  font: 700 22px Manrope;
+  letter-spacing: -.7px;
+  margin-bottom: 15px;
+}
+
+.content-box h3 {
+  font: 700 17px Manrope;
+  margin: 22px 0 10px;
+}
+
+.content-box p {
+  color: #646860;
+  font-size: 14px;
+  line-height: 1.85;
+  margin-bottom: 13px;
+}
+
+.content-box p:last-child { margin-bottom: 0; }
+
+.timeline {
+  border-left: 2px solid #dfe6de;
+  padding-left: 23px;
+  margin: 20px 0 0 6px;
+}
+
+.timeline-item { position: relative; margin-bottom: 25px; }
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  left: -30px;
+  top: 5px;
+  width: 11px;
+  height: 11px;
+  background: var(--green);
+  border-radius: 50%;
+}
+
+.timeline-item strong { font: 700 14px Manrope; }
+.timeline-item p { margin-top: 7px; }
+
+.production-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.production {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 23px;
+}
+
+.production h3 { font: 700 18px Manrope; margin-bottom: 6px; }
+.production .meta { font-size: 11px; color: var(--green); font-weight: 700; margin-bottom: 13px; text-transform: uppercase; letter-spacing: .6px; }
+.production p { font-size: 13px; line-height: 1.7; color: var(--muted); }
+.production button { margin-top: 15px; }
+
+.cast {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.cast-member {
+  padding: 17px;
+  background: #f7f8f5;
+  border-radius: 16px;
+}
+
+.cast-member strong { font-size: 13px; display: block; }
+.cast-member span { font-size: 11px; color: var(--muted); display: block; margin-top: 5px; }
+
+.logo-image {
+  width: 100%;
+  max-height: 160px;
+  object-fit: contain;
+}
+
+.footer {
+  padding: 35px 6%;
+  background: #242a25;
+  color: #e9ede8;
+}
+
+.footer-inner {
+  max-width: 1440px;
+  margin: auto;
+  display: flex;
+  justify-content: space-between;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+.footer p { color: #aeb6ad; font-size: 12px; line-height: 1.7; margin-top: 10px; }
+.footer-links { display: flex; gap: 20px; flex-wrap: wrap; }
+.footer-links button { border: 0; background: transparent; color: #cbd4cb; font-size: 12px; }
+
+.searchbox {
+  border: 1px solid var(--border);
+  border-radius: 30px;
+  padding: 11px 16px;
+  background: white;
+  width: 240px;
+  font-size: 13px;
+  outline: none;
+}
+
+.searchbox:focus { border-color: var(--green); }
+
+.product {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  padding: 22px;
+}
+
+.product .product-image {
+  height: 160px;
+  background: #f4f5f1;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 48px;
+  margin-bottom: 18px;
+}
+
+.product h3 { font: 700 16px Manrope; margin-bottom: 7px; }
+.product p { font-size: 12px; color: var(--muted); line-height: 1.6; }
+.product .price { font-size: 14px; font-weight: 700; margin-top: 12px; color: var(--green-dark); }
+
+.moomin-hero {
+  background: linear-gradient(130deg, #e7e9f2, #d9e5dd, #eee6dc);
+}
+
+.moomin-hero .page-logo { background: rgba(255,255,255,.65); }
+
+.season-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.season {
+  background: white;
+  border: 1px solid var(--border);
+  padding: 20px;
+  border-radius: 18px;
+}
+
+.season .number { font: 800 28px Manrope; color: #9bad9c; }
+.season h3 { font: 700 15px Manrope; margin: 10px 0; }
+.season p { color: var(--muted); font-size: 12px; line-height: 1.65; }
+
+@media(max-width:900px) {
+  .grid { grid-template-columns: repeat(2,1fr); }
+  .stats { grid-template-columns: repeat(2,1fr); }
+  .stat:nth-child(2) { border-right: 0; }
+  .stat:nth-child(1), .stat:nth-child(2) { border-bottom: 1px solid var(--border); }
+  .production-grid { grid-template-columns: 1fr; }
+  .season-list { grid-template-columns: repeat(2,1fr); }
+}
+
+@media(max-width:650px) {
+  .topbar { padding: 0 5%; height: 66px; }
+  .menu-btn { display: block; }
+  .nav {
+    display: none;
+    position: absolute;
+    top: 66px;
+    left: 0; right: 0;
+    background: white;
+    padding: 14px;
+    border-bottom: 1px solid var(--border);
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .nav.open { display: flex; }
+  .nav button { text-align: left; }
+  main { padding: 20px 4% 55px; }
+  .hero { padding: 35px 25px; min-height: 390px; border-radius: 25px; }
+  .hero h1 { letter-spacing: -2px; }
+  .hero::after { font-size: 190px; right: 0; bottom: -50px; }
+  .grid { grid-template-columns: 1fr; }
+  .stats { padding: 15px; }
+  .stat { padding: 15px 8px; }
+  .stat strong { font-size: 23px; }
+  .page-hero { padding: 25px; gap: 20px; border-radius: 24px; }
+  .page-hero .page-logo { width: 100%; height: 100px; }
+  .page-hero h1 { font-size: 30px; }
+  .content-box { padding: 22px; }
+  .cast { grid-template-columns: repeat(2,1fr); }
+  .season-list { grid-template-columns: 1fr; }
+  .section-header { align-items: start; flex-direction: column; }
+  .searchbox { width: 100%; }
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand" onclick="showPage('home')">
+    <div class="brandmark">LB</div>
+    <div class="brandname">LABRADOR & BIRMAN<small>PICTURES</small></div>
+  </div>
+  <button class="menu-btn" onclick="toggleMenu()">☰</button>
+  <nav class="nav" id="nav">
+    <button class="active" onclick="showPage('home')">Home</button>
+    <button onclick="showPage('company')">About</button>
+    <button onclick="showPage('productions')">Productions</button>
+    <button onclick="showPage('studios')">Studios</button>
+    <button onclick="showPage('moomin')">Moomin</button>
+    <button onclick="showPage('ennea')">Ennea</button>
+    <button onclick="showPage('software')">Software</button>
+  </nav>
+</header>
+
+<main>
+
+<!-- HOME -->
+<section class="page active" id="home">
+  <div class="hero">
+    <div class="hero-content">
+      <div class="eyebrow">An entertainment company</div>
+      <h1>Stories made<br>in different ways.</h1>
+      <p>Labrador & Birman Pictures is an entertainment group bringing together animation, live-action filmmaking, software and streaming under one roof.</p>
+      <div class="buttons">
+        <button class="btn" onclick="showPage('productions')">Explore our productions ↗</button>
+        <button class="btn secondary" onclick="showPage('company')">About the company</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <div><h2>Our companies</h2><p>A group of creative studios and services.</p></div>
+    </div>
+    <div class="grid" id="companyGrid"></div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <div><h2>Featured productions</h2><p>Films and series from across the group.</p></div>
+      <button class="btn secondary" onclick="showPage('productions')">View everything →</button>
+    </div>
+    <div class="grid" id="featuredGrid"></div>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><strong>2005</strong><span>Founded</span></div>
+    <div class="stat"><strong>6+</strong><span>Creative divisions</span></div>
+    <div class="stat"><strong>20+</strong><span>Years of production</span></div>
+    <div class="stat"><strong>Worldwide</strong><span>Audience & distribution</span></div>
+  </div>
+</section>
+
+<!-- COMPANY -->
+<section class="page" id="company">
+  <div class="page-hero">
+    <div class="page-logo"><div class="text-logo">L&B</div></div>
+    <div class="page-hero-content">
+      <span class="tag">Parent company</span>
+      <h1>Labrador & Birman Pictures</h1>
+      <p>A multi-studio entertainment company with roots in independent animation, now bringing together film, television, software and digital distribution.</p>
+    </div>
+  </div>
+
+  <div class="content-box">
+    <h2>About us</h2>
+    <p>Labrador & Birman Pictures is the parent organisation of a collection of production studios and entertainment services. Originally founded as Dyna 3D Motion & Animation Studios in 2005, the company began as a small computer-animation studio before expanding into live-action filmmaking, 2D animation, streaming and software.</p>
+    <p>The group operates its studios independently, allowing each division to maintain its own creative identity, while sharing technology, resources and distribution opportunities.</p>
+    <p>In 2025, Moomin Characters Oy Ltd acquired Labrador & Birman Pictures, with the company retaining its existing structure and establishing Moomin Pictures as an additional studio.</p>
+  </div>
+
+  <div class="content-box">
+    <h2>Company history</h2>
+    <div class="timeline">
+      <div class="timeline-item"><strong>2005 — Dyna founded</strong><p>Dyna 3D Motion & Animation Studios begins as a small animation and CGI company.</p></div>
+      <div class="timeline-item"><strong>2007 — Dyna3 Studio</strong><p>The company releases its first 3D animation application.</p></div>
+      <div class="timeline-item"><strong>2010 — Restore Pictures acquisition</strong><p>Dyna acquires the independent live-action production company Restore Pictures.</p></div>
+      <div class="timeline-item"><strong>2011 — Ennea acquisition</strong><p>Dyna acquires Ennea, the streaming service created by Ennea Power-J.</p></div>
+      <div class="timeline-item"><strong>2012 — A Million Scraps of Paper</strong><p>Dyna's first major animated success is released.</p></div>
+      <div class="timeline-item"><strong>2014 — Moomin pilot</strong><p>A short adaptation of The Moomins and the Great Flood premieres at a festival and online.</p></div>
+      <div class="timeline-item"><strong>2015 — Dyna 2D & Crack</strong><p>Dyna 2D becomes a dedicated sub-studio and collaborates with Restore on Crack.</p></div>
+      <div class="timeline-item"><strong>2016 — Moomins series</strong><p>The full first season premieres on Ennea.</p></div>
+      <div class="timeline-item"><strong>2017–2020 — Moomin seasons</strong><p>Four further seasons premiere, adapting additional Moomin books.</p></div>
+      <div class="timeline-item"><strong>2020 — Focus</strong><p>Dyna 3D and Restore release a collaborative feature film.</p></div>
+      <div class="timeline-item"><strong>2021 — Ennea Power-J acquisition</strong><p>Dyna acquires the original organisation behind Ennea.</p></div>
+      <div class="timeline-item"><strong>2022 — Labrador & Birman Pictures</strong><p>The parent company rebrands. Dyna3 Studio becomes LB 3D Software, with 40% sold to the Blender Foundation.</p></div>
+      <div class="timeline-item"><strong>2022 — Help! I'm in the Computer!</strong><p>A live-action and CGI feature releases in cinemas.</p></div>
+      <div class="timeline-item"><strong>2023 — Harvey and Niko</strong><p>Restore Pictures launches its live-action comedy series.</p></div>
+      <div class="timeline-item"><strong>2024 — Moomin seasons return</strong><p>Additional previously unreleased seasons are released together. Groke is announced.</p></div>
+      <div class="timeline-item"><strong>2025 — Moomin Characters acquisition</strong><p>Moomin Characters acquires the company and establishes Moomin Pictures.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- STUDIOS -->
+<section class="page" id="studios">
+  <div class="page-hero">
+    <div class="page-hero-content">
+      <span class="tag">Our studios</span>
+      <h1>Different teams.<br>Different ideas.</h1>
+      <p>Each studio has its own specialism, style and approach to storytelling.</p>
+    </div>
+  </div>
+  <div class="grid" id="studioGrid"></div>
+</section>
+
+<!-- PRODUCTIONS -->
+<section class="page" id="productions">
+  <div class="page-hero">
+    <div class="page-hero-content">
+      <span class="tag">Film & television</span>
+      <h1>Our productions</h1>
+      <p>From experimental shorts to feature films and long-running animated adaptations.</p>
+    </div>
+  </div>
+  <div class="section-header">
+    <div><h2>Production catalogue</h2><p>Explore the films and shows we've made.</p></div>
+    <input class="searchbox" id="search" placeholder="Search productions..." oninput="renderProductions()">
+  </div>
+  <div class="grid" id="productionGrid"></div>
+</section>
+
+<!-- DYNA 2D -->
+<section class="page" id="dyna2d">
+  <div class="page-hero">
+    <div class="page-logo"><img src="logo1.png" alt="Dyna 2D logo"></div>
+    <div class="page-hero-content">
+      <span class="tag">Animation studio</span>
+      <h1>Dyna 2D</h1>
+      <p>A dedicated animation division specialising in hand-drawn animation, expressive movement, experimental visual storytelling and mixed-media projects.</p>
+    </div>
+  </div>
+  <div class="content-box">
+    <h2>About Dyna 2D</h2>
+    <p>Dyna 2D was established as a dedicated sub-studio of Dyna in 2015. It was created to focus on traditional animation and visual experimentation, complementing the company's existing 3D production team.</p>
+    <p>The studio works with hand-drawn animation, compositing, painted backgrounds and mixed-media techniques. It has also collaborated with Restore Pictures on productions that combine animation and live-action footage.</p>
+  </div>
+  <div class="content-box">
+    <h2>Productions</h2>
+    <div class="production-grid">
+      <div class="production">
+        <h3>Crack</h3><div class="meta">2015 · Short film · Restore Pictures collaboration</div>
+        <p>An experimental short film combining live-action footage and traditional 2D animation. Animated characters and objects interact directly with real environments, deliberately blurring the boundary between animation and reality.</p>
+      </div>
+      <div class="production">
+        <h3>Fall</h3><div class="meta">2018 · Animated short</div>
+        <p>A standalone animated short featuring expressive hand-drawn animation and painterly backgrounds. It was produced independently of the Moomin series and helped establish Dyna 2D's own visual identity.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESTORE -->
+<section class="page" id="restore">
+  <div class="page-hero">
+    <div class="page-logo"><img src="logo2.png" alt="Restore Pictures logo"></div>
+    <div class="page-hero-content">
+      <span class="tag">Live-action studio</span>
+      <h1>Restore Pictures</h1>
+      <p>Independent filmmaking, comedy, film production and collaborations with emerging directors.</p>
+    </div>
+  </div>
+  <div class="content-box">
+    <h2>History</h2>
+    <p>Restore Pictures was an independent live-action production company before being acquired by Dyna in 2010. It retained its identity following the acquisition and became the group's principal live-action division.</p>
+    <p>Restore has worked with independent directors and produced films ranging from experimental shorts to feature-length productions and television comedy.</p>
+  </div>
+  <div class="content-box">
+    <h2>Filmography</h2>
+    <div class="production-grid">
+      <div class="production"><h3>Crack</h3><div class="meta">2015 · Short film</div><p>Produced in collaboration with Dyna 2D. Live-action footage and hand-drawn animation are combined into a surreal short.</p></div>
+      <div class="production"><h3>Focus</h3><div class="meta">2020 · Feature film · Dyna 3D collaboration</div><p>A live-action production incorporating extensive CGI, digital environments and composited sequences.</p></div>
+      <div class="production"><h3>Help! I'm in the Computer!</h3><div class="meta">2022 · Feature film · Dyna 3D collaboration</div><p>A boy gets sucked into his computer through a faulty cable and must travel through games, applications and strange digital worlds to escape. The film flopped in cinemas but clips of the lead actor became popular online.</p></div>
+      <div class="production"><h3>Harvey and Niko</h3><div class="meta">2023– · Live-action comedy series</div><p>A South Park-inspired live-action comedy following two approximately thirteen-year-old boys who spend their time messing around, arguing, making ridiculous plans and being kids.</p></div>
+    </div>
+  </div>
+  <div class="content-box">
+    <h2>Harvey and Niko — Cast</h2>
+    <p>The series' young cast and character details are still being documented.</p>
+    <div class="cast">
+      <div class="cast-member"><strong>Harvey</strong><span>Lead character · Actor not announced</span></div>
+      <div class="cast-member"><strong>Niko</strong><span>Lead character · Actor not announced</span></div>
+      <div class="cast-member"><strong>Recurring characters</strong><span>Friends, family, teachers and neighbours</span></div>
+    </div>
+    <h3>Series history</h3>
+    <p><b>Season 1 — 2023:</b> The original series introduces Harvey and Niko and their chaotic everyday lives.</p>
+    <p><b>Season 2 — 2023/24:</b> More characters, new locations and increasingly ridiculous situations. The second season continues the informal, immature style of comedy.</p>
+    <p><b>Season 3 — In development:</b> Restore has confirmed that another season is in the works.</p>
+  </div>
+</section>
+
+<!-- DYNA 3D -->
+<section class="page" id="dyna3d">
+  <div class="page-hero">
+    <div class="page-logo"><img src="logo3.png" alt="Dyna 3D logo"></div>
+    <div class="page-hero-content">
+      <span class="tag">Animation & CGI</span>
+      <h1>Dyna 3D</h1>
+      <p>Computer animation, visual effects, 3D production and digital worlds.</p>
+    </div>
+  </div>
+  <div class="content-box">
+    <h2>History</h2>
+    <p>Dyna 3D was the original division of Dyna 3D Motion & Animation Studios, founded in 2005. It was responsible for the company's earliest CGI experiments and later became the principal animation and visual-effects division.</p>
+    <p>In 2007, the studio released Dyna3 Studio, its internally developed animation software. The application was renamed LB 3D Software following the parent company's 2022 rebrand.</p>
+  </div>
+  <div class="content-box">
+    <h2>Productions</h2>
+    <div class="production-grid">
+      <div class="production"><h3>A Million Scraps of Paper</h3><div class="meta">2012 · Animated feature</div><p>Dyna's first major success. Loosely inspired by George Orwell's A Clergyman's Daughter, the film developed an original story influenced by the book's themes.</p></div>
+      <div class="production"><h3>The Moomins and the Great Flood</h3><div class="meta">2014 pilot · Series 2016</div><p>An officially licensed cel-shaded 3D adaptation of the original Moomin book, developed with Moomin Characters Oy Ltd.</p></div>
+      <div class="production"><h3>Focus</h3><div class="meta">2020 · Live-action/CGI feature</div><p>Made with Restore Pictures, combining live-action filming and CGI environments.</p></div>
+      <div class="production"><h3>Help! I'm in the Computer!</h3><div class="meta">2022 · Feature film</div><p>CGI worlds and compositing for the story of a boy trapped inside his computer.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- MOOMIN PICTURES -->
+<section class="page" id="moomin">
+  <div class="page-hero moomin-hero">
+    <div class="page-logo"><img src="logo4.png" alt="Moomin Pictures logo"></div>
+    <div class="page-hero-content">
+      <span class="tag">Animation · Moomin</span>
+      <h1>Moomin Pictures</h1>
+      <p>A dedicated production studio for the Moomin animated adaptations, films and related entertainment.</p>
+      <div class="buttons"><button class="btn" onclick="showPage('moominshow')">Explore the show →</button><button class="btn secondary" onclick="showPage('merch')">Merchandise</button></div>
+    </div>
+  </div>
+  <div class="content-box">
+    <h2>About the studio</h2>
+    <p>Moomin Pictures was established following Moomin Characters Oy Ltd's acquisition of Labrador & Birman Pictures. It joined the company's existing studios rather than replacing them.</p>
+    <p>The studio oversees the Moomin animated series, the feature film Groke and future Moomin-related productions. The original Dyna animation team continues to contribute to its productions.</p>
+  </div>
+  <div class="content-box">
+    <h2>The Moomins animated series</h2>
+    <p>The series began as a short 2014 pilot based directly on the opening pages of The Moomins and the Great Flood. Developed in collaboration with Moomin Characters Oy Ltd, the pilot was shown at a festival and released on Ennea and YouTube, where it became popular.</p>
+    <p>Dyna subsequently developed a full season based on the book. The series uses cel-shaded 3D characters, with backgrounds that retain a dimensional, almost fully 3D appearance.</p>
+    <p>The original five seasons premiered on Ennea and were released on YouTube three months later. Following the expiration of the original rights, the company expressed interest in continuing the series in the future.</p>
+    <p>Later, Moomin Characters reacquired the rights necessary to release additional seasons that had been produced and held back. These seasons were released together, completing the planned adaptations.</p>
+  </div>
+  <div class="content-box">
+    <h2>Season guide</h2>
+    <div class="season-list" id="seasons"></div>
+  </div>
+  <div class="content-box">
+    <h2>Groke</h2>
+    <span class="tag">Upcoming feature film</span>
+    <p>Groke is an animated feature centred around the Groke. The film retains the studio's cel-shaded style while using more atmospheric lighting, fog, muted colours and detailed environments. It is designed to be more cinematic than the television series.</p>
+    <p>Produced by Moomin Pictures in collaboration with Moomin Characters Oy Ltd.</p>
+  </div>
+</section>
+
+<!-- MOOMIN SHOW DETAILS -->
+<section class="page" id="moominshow">
+  <div class="page-hero moomin-hero">
+    <div class="page-hero-content">
+      <span class="tag">Animated television</span>
+      <h1>The Moomins</h1>
+      <p>A cel-shaded animated adaptation of Tove Jansson's books, produced by Dyna and later Moomin Pictures.</p>
+    </div>
+  </div>
+  <div class="content-box">
+    <h2>Production history</h2>
+    <p><b>2014:</b> The original pilot adapts the opening pages of The Moomins and the Great Flood, including the arrival at Tulippa's home. It is screened at a festival and released online.</p>
+    <p><b>2016:</b> The first complete season is released on Ennea.</p>
+    <p><b>2017:</b> Season two adapts Comet in Moominland.</p>
+    <p><b>2018:</b> Season three adapts Finn Family Moomintroll.</p>
+    <p><b>2019:</b> Season four adapts Moominsummer Madness.</p>
+    <p><b>2020:</b> Season five adapts Moominland Midwinter.</p>
+    <p><b>Later release:</b> Additional seasons adapting later books are released together after the rights are reacquired.</p>
+  </div>
+  <div class="content-box">
+    <h2>Animation style</h2>
+    <p>Characters are rendered using cel-shading to retain the appearance of traditional illustrations. The backgrounds, however, are more dimensional, with 3D scenery, lighting, depth and camera movement. The contrast between the characters and their surroundings is one of the series' defining visual characteristics.</p>
+  </div>
+  <div class="content-box">
+    <h2>Season guide</h2>
+    <div class="season-list" id="seasonDetail"></div>
+  </div>
+</section>
+
+<!-- MERCH -->
+<section class="page" id="merch">
+  <div class="page-hero moomin-hero">
+    <div class="page-hero-content">
+      <span class="tag">Official store</span>
+      <h1>Moomin merchandise</h1>
+      <p>Products inspired by the Moomin animated series and films.</p>
+    </div>
+  </div>
+  <div class="content-box">
+    <h2>The Moomin Pictures shop</h2>
+    <p>The official merchandise section is part of moomin.show, featuring products inspired by the animated productions, artwork, characters and upcoming film Groke.</p>
+    <p>This is a fictional store layout for your universe. Product cards can be connected to a real shop later.</p>
+  </div>
+  <div class="grid">
+    <div class="product"><div class="product-image">🌲</div><h3>Moominvalley poster</h3><p>Illustrated scenery from the animated series.</p><div class="price">Coming soon</div></div>
+    <div class="product"><div class="product-image">☁️</div><h3>Moomintroll collection</h3><p>Character merchandise inspired by the show.</p><div class="price">Coming soon</div></div>
+    <div class="product"><div class="product-image">🎬</div><h3>Groke collection</h3><p>Special merchandise for the upcoming film.</p><div class="price">Coming soon</div></div>
+  </div>
+</section>
+
+<!-- ENNEA -->
+<section class="page" id="ennea">
+  <div class="page-hero">
+    <div class="page-logo"><img src="logo5.png" alt="Ennea logo"></div>
+    <div class="page-hero-content">
+      <span class="tag">Streaming service</span>
+      <h1>Ennea</h1>
+      <p>Films, series and productions from Labrador & Birman Pictures and other contributors.</p>
+    </div>
+  </div>
+  <div class="content-box">
+    <h2>History</h2>
+    <p>Ennea was created by Ennea Power-J as a streaming platform and film-production organisation. Dyna acquired the service in 2011, and Ennea Power-J itself was acquired in 2021.</p>
+    <p>Following the 2022 rebrand, Ennea remained an independent consumer-facing brand within Labrador & Birman Pictures.</p>
+    <p>In 2024, the service migrated from ennea.ennea-power-j.com to its new domain, ennea.tv.</p>
+  </div>
+  <div class="content-box">
+    <h2>Featured catalogue</h2>
+    <div class="production-grid">
+      <div class="production"><h3>The Moomins</h3><div class="meta">Animated series</div><p>All seasons of the cel-shaded adaptation, including the later seasons released together.</p></div>
+      <div class="production"><h3>Harvey and Niko</h3><div class="meta">Live-action comedy</div><p>Restore Pictures' comedy about two boys and their chaotic everyday adventures.</p></div>
+      <div class="production"><h3>A Million Scraps of Paper</h3><div class="meta">Animated feature</div><p>Dyna's first major animated success.</p></div>
+      <div class="production"><h3>Help! I'm in the Computer!</h3><div class="meta">Feature film</div><p>A live-action and CGI comedy adventure.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- SOFTWARE -->
+<section class="page" id="software">
+  <div class="page-hero">
+    <div class="page-logo"><div class="text-logo" style="color:#4d6656">LB<br><small style="font-size:11px;letter-spacing:3px">SOFTWARE</small></div></div>
+    <div class="page-hero-content">
+      <span class="tag">3D software</span>
+      <h1>LB 3D Software</h1>
+      <p>Animation and 3D software development, originally created within Dyna's animation department.</p>
+    </div>
+  </div>
+  <div class="content-box">
+    <h2>Our history</h2>
+    <p>LB 3D Software began as Dyna3 Studio, an internally developed 3D animation application released in 2007. It was designed to help animators model, rig, animate, light and render 3D scenes within a single production environment.</p>
+    <p>The software was initially used for Dyna's own productions, but it attracted interest from independent animators and smaller studios.</p>
+    <p>In 2022, Dyna3 Studio was renamed LB 3D Software following the parent company's rebranding to Labrador & Birman Pictures.</p>
+    <p>At the same time, Labrador & Birman Pictures sold a 40% stake in the software division to the Blender Foundation, retaining 60% ownership.</p>
+  </div>
+  <div class="content-box">
+    <h2>Dyna3 Studio → LB 3D Software</h2>
+    <div class="timeline">
+      <div class="timeline-item"><strong>2007 — Dyna3 Studio launches</strong><p>First release of the internally developed 3D animation application.</p></div>
+      <div class="timeline-item"><strong>2012 — Production pipeline</strong><p>Used in the development of A Million Scraps of Paper and subsequent Dyna productions.</p></div>
+      <div class="timeline-item"><strong>2022 — Renamed</strong><p>Dyna3 Studio becomes LB 3D Software after the corporate rebrand.</p></div>
+      <div class="timeline-item"><strong>2022 — Blender Foundation partnership</strong><p>A 40% stake is sold to the Blender Foundation, with L&B retaining 60%.</p></div>
+    </div>
+  </div>
+  <div class="content-box">
+    <h2>Official website</h2>
+    <p>The software's dedicated website is <b>LB-Software.com</b>, providing product information, development news, downloads and documentation.</p>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div>
+      <strong style="font-family:Manrope">LABRADOR & BIRMAN PICTURES</strong>
+      <p>Independent studios. Shared imagination.<br>© Labrador & Birman Pictures</p>
+    </div>
+    <div class="footer-links">
+      <button onclick="showPage('company')">About</button>
+      <button onclick="showPage('studios')">Studios</button>
+      <button onclick="showPage('productions')">Productions</button>
+      <button onclick="showPage('moomin')">Moomin Pictures</button>
+      <button onclick="showPage('ennea')">Ennea</button>
+      <button onclick="showPage('software')">LB Software</button>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* =========================================
+   LOGO FILES
+   Change these filenames to match your files.
+   ========================================= */
+
+const logos = {
+  dyna2d: "logo1.png",
+  restore: "logo2.png",
+  dyna3d: "logo3.png",
+  moomin: "logo4.png",
+  ennea: "logo5.png"
+};
+
+/* =========================================
+   COMPANY INFORMATION
+   ========================================= */
+
+const companies = [
+  {
+    id:"dyna2d",
+    name:"Dyna 2D",
+    desc:"Hand-drawn animation, experimental shorts and mixed media.",
+    logo:logos.dyna2d,
+    type:"Animation studio"
+  },
+  {
+    id:"restore",
+    name:"Restore Pictures",
+    desc:"Live-action films, independent directors and television comedy.",
+    logo:logos.restore,
+    type:"Film studio"
+  },
+  {
+    id:"dyna3d",
+    name:"Dyna 3D",
+    desc:"Computer animation, CGI and three-dimensional production.",
+    logo:logos.dyna3d,
+    type:"Animation studio"
+  },
+  {
+    id:"moomin",
+    name:"Moomin Pictures",
+    desc:"Moomin animation, films, licensing productions and merchandise.",
+    logo:logos.moomin,
+    type:"Animation studio"
+  },
+  {
+    id:"ennea",
+    name:"Ennea",
+    desc:"Streaming service for films and series.",
+    logo:logos.ennea,
+    type:"Streaming"
+  },
+  {
+    id:"software",
+    name:"LB 3D Software",
+    desc:"3D animation software, originally Dyna3 Studio.",
+    logo:null,
+    type:"Software"
+  }
+];
+
+/* =========================================
+   PRODUCTIONS
+   ========================================= */
+
+const productions = [
+  {
+    title:"A Million Scraps of Paper",
+    year:"2012",
+    type:"Animated feature",
+    studio:"Dyna 3D",
+    desc:"Dyna's first major success. Loosely based on A Clergyman's Daughter, it takes inspiration from the book while telling its own original story.",
+    cast:"Cast information not announced."
+  },
+  {
+    title:"The Moomins and the Great Flood",
+    year:"2014 pilot / 2016 series",
+    type:"Animated series",
+    studio:"Dyna 3D · Moomin Pictures",
+    desc:"An officially licensed cel-shaded 3D adaptation of the first Moomin book. The original pilot covers the opening section, including Tulippa.",
+    cast:"Moomin characters. Voice cast not announced."
+  },
+  {
+    title:"Crack",
+    year:"2015",
+    type:"Animated/live-action short",
+    studio:"Dyna 2D · Restore Pictures",
+    desc:"A short film where hand-drawn 2D animation interacts directly with real-world environments and live-action footage.",
+    cast:"Cast information not announced."
+  },
+  {
+    title:"The Moomins — Season 2",
+    year:"2017",
+    type:"Animated series",
+    studio:"Dyna 3D",
+    desc:"Based on Comet in Moominland. Moomintroll and his friends discover the approaching comet and travel to the observatory.",
+    cast:"Moomin characters. Voice cast not announced."
+  },
+  {
+    title:"The Moomins — Season 3",
+    year:"2018",
+    type:"Animated series",
+    studio:"Dyna 3D",
+    desc:"Based on Finn Family Moomintroll, featuring the Hobgoblin's Hat and magical transformations.",
+    cast:"Moomin characters. Voice cast not announced."
+  },
+  {
+    title:"Fall",
+    year:"2018",
+    type:"Animated short",
+    studio:"Dyna 2D",
+    desc:"A hand-drawn animated short featuring expressive movement and painterly backgrounds.",
+    cast:"Cast information not announced."
+  },
+  {
+    title:"The Moomins — Season 4",
+    year:"2019",
+    type:"Animated series",
+    studio:"Dyna 3D",
+    desc:"Based on Moominsummer Madness, following the Moomin family and their friends as they discover a floating theatre.",
+    cast:"Moomin characters. Voice cast not announced."
+  },
+  {
+    title:"Focus",
+    year:"2020",
+    type:"Feature film",
+    studio:"Dyna 3D · Restore Pictures",
+    desc:"A live-action production incorporating CGI, digital environments and compositing.",
+    cast:"Cast information not announced."
+  },
+  {
+    title:"The Moomins — Season 5",
+    year:"2020",
+    type:"Animated series",
+    studio:"Dyna 3D",
+    desc:"Based on Moominland Midwinter, following Moomintroll's unexpected awakening during winter.",
+    cast:"Moomin characters. Voice cast not announced."
+  },
+  {
+    title:"Help! I'm in the Computer!",
+    year:"2022",
+    type:"Feature film",
+    studio:"Restore Pictures · Dyna 3D",
+    desc:"A boy is sucked into his computer through a faulty cable and must navigate games and apps to escape. It flopped in cinemas but became semi-popular online because of the lead actor's comedic performance.",
+    cast:"Lead actor's name not announced."
+  },
+  {
+    title:"Harvey and Niko",
+    year:"2023–",
+    type:"Live-action comedy series",
+    studio:"Restore Pictures",
+    desc:"A South Park-inspired comedy about two boys aged around thirteen who mess around, argue, make stupid plans and generally act like kids.",
+    cast:"Harvey and Niko — actors not announced."
+  },
+  {
+    title:"The Moomins — Seasons 6–9",
+    year:"2024",
+    type:"Animated series",
+    studio:"Moomin Pictures",
+    desc:"Four additional seasons adapting later books. These were produced earlier but released together after the rights were reacquired.",
+    cast:"Moomin characters. Voice cast not announced."
+  },
+  {
+    title:"Groke",
+    year:"In development",
+    type:"Animated feature",
+    studio:"Moomin Pictures",
+    desc:"A cel-shaded feature centred on the Groke, with atmospheric lighting, fog, muted colours and cinematic environments.",
+    cast:"Cast not announced."
+  }
+];
+
+/* =========================================
+   MOOMIN SEASONS
+   ========================================= */
+
+const seasons = [
+  {
+    n:"Pilot",
+    year:"2014",
+    book:"The Moomins and the Great Flood",
+    desc:"The opening pages of the book, including Moomintroll and Moominmamma arriving at Tulippa's home."
+  },
+  {
+    n:"Season 1",
+    year:"2016",
+    book:"The Moomins and the Great Flood",
+    desc:"The complete adaptation of the first book, continuing the journey and expanding the story beyond the pilot."
+  },
+  {
+    n:"Season 2",
+    year:"2017",
+    book:"Comet in Moominland",
+    desc:"Moomintroll and his friends discover the approaching comet and travel to the observatory."
+  },
+  {
+    n:"Season 3",
+    year:"2018",
+    book:"Finn Family Moomintroll",
+    desc:"The discovery of the Hobgoblin's Hat brings unusual transformations and magical events."
+  },
+  {
+    n:"Season 4",
+    year:"2019",
+    book:"Moominsummer Madness",
+    desc:"The Moomin family encounters a floating theatre following a flood."
+  },
+  {
+    n:"Season 5",
+    year:"2020",
+    book:"Moominland Midwinter",
+    desc:"Moomintroll wakes unexpectedly in winter and discovers an unfamiliar world."
+  },
+  {
+    n:"Season 6",
+    year:"2024",
+    book:"Tales from Moominvalley",
+    desc:"Adaptations of stories from the collection."
+  },
+  {
+    n:"Season 7",
+    year:"2024",
+    book:"Moominpappa at Sea",
+    desc:"The Moomin family sets out for a new island adventure."
+  },
+  {
+    n:"Season 8",
+    year:"2024",
+    book:"Moominvalley in November",
+    desc:"A quieter story following inhabitants who arrive in Moominvalley while the family is away."
+  },
+  {
+    n:"Season 9",
+    year:"2024",
+    book:"Additional planned adaptation",
+    desc:"Previously produced season released as part of the simultaneous later-season release."
+  }
+];
+
+/* =========================================
+   NAVIGATION
+   ========================================= */
+
+function showPage(id) {
+  document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+  const page = document.getElementById(id);
+  if (page) page.classList.add("active");
+
+  document.querySelectorAll(".nav button").forEach(b => b.classList.remove("active"));
+  const matching = [...document.querySelectorAll(".nav button")].find(b =>
+    b.getAttribute("onclick")?.includes("'" + id + "'")
+  );
+  if (matching) matching.classList.add("active");
+
+  document.getElementById("nav").classList.remove("open");
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function toggleMenu() {
+  document.getElementById("nav").classList.toggle("open");
+}
+
+/* =========================================
+   COMPANY CARDS
+   ========================================= */
+
+function companyCard(c) {
+  let logo = c.logo
+    ? `<img src="${c.logo}" alt="${c.name} logo" onerror="this.style.display='none';this.parentElement.innerHTML='<span class=text-logo>${c.name}</span>'">`
+    : `<span class="text-logo">${c.name === "LB 3D Software" ? "LB SOFTWARE" : "L&B"}</span>`;
+
+  return `
+    <div class="card" onclick="showPage('${c.id}')">
+      <div class="card-logo">${logo}</div>
+      <div class="tag">${c.type}</div>
+      <h3>${c.name}</h3>
+      <p>${c.desc}</p>
+      <span class="arrow">Explore →</span>
+    </div>
+  `;
+}
+
+function renderCompanies() {
+  document.getElementById("companyGrid").innerHTML =
+    companies.map(companyCard).join("");
+
+  document.getElementById("studioGrid").innerHTML =
+    companies.map(companyCard).join("");
+}
+
+/* =========================================
+   FEATURED PRODUCTIONS
+   ========================================= */
+
+function productionCard(p) {
+  return `
+    <div class="card">
+      <div class="tag">${p.year} · ${p.type}</div>
+      <h3>${p.title}</h3>
+      <p>${p.desc}</p>
+      <span class="arrow">${p.studio}</span>
+    </div>
+  `;
+}
+
+function renderFeatured() {
+  const featured = [
+    productions[0],
+    productions[9],
+    productions[10],
+    productions[12],
+    productions[13],
+    productions[2]
+  ];
+  document.getElementById("featuredGrid").innerHTML =
+    featured.map(productionCard).join("");
+}
+
+/* =========================================
+   FULL PRODUCTION CATALOGUE
+   ========================================= */
+
+function renderProductions() {
+  const query = (document.getElementById("search")?.value || "").toLowerCase();
+  const filtered = productions.filter(p =>
+    (p.title + p.desc + p.studio + p.year + p.type)
+      .toLowerCase().includes(query)
+  );
+
+  document.getElementById("productionGrid").innerHTML =
+    filtered.length
+      ? filtered.map(productionCard).join("")
+      : `<div class="content-box"><p>No productions found.</p></div>`;
+}
+
+/* =========================================
+   MOOMIN SEASON CARDS
+   ========================================= */
+
+function seasonCard(s) {
+  return `
+    <div class="season">
+      <div class="number">${s.n}</div>
+      <h3>${s.book}</h3>
+      <span class="tag">${s.year}</span>
+      <p>${s.desc}</p>
+    </div>
+  `;
+}
+
+function renderSeasons() {
+  document.getElementById("seasons").innerHTML =
+    seasons.map(seasonCard).join("");
+
+  document.getElementById("seasonDetail").innerHTML =
+    seasons.map(seasonCard).join("");
+}
+
+/* =========================================
+   INIT
+   ========================================= */
+
+renderCompanies();
+renderFeatured();
+renderProductions();
+renderSeasons();
+</script>
+
+</body>
+</html>
